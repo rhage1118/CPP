@@ -3,23 +3,33 @@
 //
 
 #include <iostream>
+#include <memory>
 
 import cpp20;
 
 #ifdef GSL_ON
 // GNU Scientific Library
-#include <gsl/gsl_sf_bessel.h>
+#include <gsl/gsl_vector.h>
 #endif
 
 namespace cpp11 { void main(); }
 namespace cpp17 { void main(); }
 
+using GslVector = std::unique_ptr<
+    gsl_vector,
+    decltype(&gsl_vector_free)
+>;
+
 int main(int /*argc*/, const char * /*argv*/[])
 {
 
 #ifdef GSL_ON
-    double y = gsl_sf_bessel_J0 (5);
-    std::cout << "gsl y=" << y << "\n";
+    std::cout << "gsl on !!\n";
+    {
+        GslVector v{gsl_vector_alloc(5), &gsl_vector_free};
+        
+        gsl_vector_set(v.get(), 0, 42.0); // element0 = 42.0
+    }
 #endif
 
     cpp11::main();
