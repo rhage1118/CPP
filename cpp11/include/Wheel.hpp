@@ -3,20 +3,24 @@
 
 #include "Tire.hpp"
 
+namespace cpp11 {
+
 class Wheel {
 public:
     // Default + Rule of Three
-    Wheel() noexcept;
-    Wheel(const Wheel&) noexcept;
-    ~Wheel() noexcept;
-    Wheel& operator=(const Wheel&) noexcept;
+    Wheel();
+    Wheel(const Wheel&);
+    ~Wheel();
+    Wheel& operator=(const Wheel&);
     // Rule of Five
-    Wheel(Wheel&&) noexcept;
-    Wheel& operator=(Wheel&&) noexcept;
+    Wheel(Wheel&&);
+    Wheel& operator=(Wheel&&);
     
     void display() const;
 private:
     Tire    tire;
 };
+
+}
 
 #endif /* Wheel_hpp */

@@ -7,6 +7,7 @@ target_sources(cpp11
         include/Tire.hpp
         include/Vehicle.hpp
         include/Wheel.hpp
+        src/common.cpp
         src/DerivedVehicle.cpp
         src/Vehicle.cpp
         src/Wheel.cpp

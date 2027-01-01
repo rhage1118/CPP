@@ -3,25 +3,27 @@
 
 #include "Wheel.hpp"
 
+namespace cpp11 {
+
 typedef enum Colour {
-        None = 0,
-        Red,
-        Yellow,
-        Green
+    None = 0,
+    Red,
+    Yellow,
+    Green
 } Colour_t;
 
 class Vehicle {
 public:
-    explicit Vehicle() noexcept;
-    explicit Vehicle(const char *const maker, const Colour_t color=None) noexcept;
+    explicit Vehicle();
+    explicit Vehicle(const char *const maker, const Colour_t color=None);
     
     // Rule of Three
-    virtual ~Vehicle() noexcept;
-    Vehicle(const Vehicle& other) noexcept;
+    virtual ~Vehicle();
+    Vehicle(const Vehicle& other);
     Vehicle& operator=(const Vehicle& other);
     // Rule of Five
-    Vehicle(Vehicle&& other) noexcept;
-    Vehicle& operator=(Vehicle&& other) noexcept;
+    Vehicle(Vehicle&& other);
+    Vehicle& operator=(Vehicle&& other);
     
     virtual int move() const;
     
@@ -30,5 +32,7 @@ private:
     Colour_t    colour;
     Wheel       wheel[4];
 };
+
+}
 
 #endif /* Vehicle_hpp */

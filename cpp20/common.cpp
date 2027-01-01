@@ -40,12 +40,13 @@ static void run(std::shared_future<int>& runner_future,
 
 namespace cpp20 {
 
-void hello()
+static void consume()
 {
-    std::cout << "cpp20 module !!!  Hello world!" << std::endl;
+    Consumer myConsumer;
+    myConsumer.consume();
 }
 
-int do_runners(void)
+static void feat_barrier()
 {
     unsigned num_cpu = std::thread::hardware_concurrency();
     if (num_cpu == 0) {
@@ -81,7 +82,15 @@ int do_runners(void)
     }
     thread_list.clear();
 
-    return 0;
+}
+
+void main()
+{
+    std::cout << "---------- cpp20 main ---------- \n";
+
+    consume();
+
+    feat_barrier();
 }
 
 }

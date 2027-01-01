@@ -1,12 +1,15 @@
-add_library(cpp20 STATIC)
+add_library(cpp20)
 
 target_sources(cpp20
-    PRIVATE
-        consumer.cpp
-        common.cpp
     PUBLIC
-        FILE_SET CXX_MODULES FILES
+        FILE_SET CXX_MODULES
+        TYPE CXX_MODULES
+        FILES
             cpp20.ixx
+
+    PRIVATE
+        common.cpp
+        consumer.cpp
 )
 
 target_include_directories(cpp20

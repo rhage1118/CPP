@@ -2,6 +2,7 @@ add_library(cpp17 STATIC)
 
 target_sources(cpp17
     PRIVATE
+        common.cpp
         VehicleSpec.cpp
 )
 

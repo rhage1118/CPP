@@ -1,12 +1,7 @@
-//
-//  Tire.hpp
-//  magic_proof
-//
-//  Created by Ramsey Hage on 2022-01-06.
-//
-
 #ifndef Tire_hpp
 #define Tire_hpp
+
+namespace cpp11 {
 
 class Tire
 {
@@ -19,8 +14,10 @@ public:
     // Rule of Five
     Tire(Tire&&) noexcept = default;
     Tire& operator=(Tire&&) noexcept = default;
-
+    
 private:
 };
+
+}
 
 #endif /* Tire_hpp */
